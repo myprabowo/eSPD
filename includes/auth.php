@@ -18,16 +18,23 @@ function check_login(string $username, string $password): array {
         return ['status' => false, 'role' => null, 'username' => null];
     }
     $rows = db_mysql_query(
-        "SELECT id, username, password, display_name, role FROM users WHERE username = ? AND password = ? LIMIT 1",
-        [$username, $password]
+        "SELECT id, username, password, display_name, role FROM users WHERE username = ? LIMIT 1",
+        [$username]
     );
     if (count($rows) === 1) {
-        return [
-            'status'   => true,
-            'role'     => $rows[0]['role'],
-            'username' => $rows[0]['username'], // Gunakan username (ID unik) untuk created_by
-            'display_name' => $rows[0]['display_name'] ?: $rows[0]['username']
-        ];
+        $stored = (string)($rows[0]['password'] ?? '');
+        $isHashed = password_get_info($stored)['algo'] !== null;
+        $valid = $isHashed
+            ? password_verify($password, $stored)
+            : hash_equals($stored, $password);
+        if ($valid) {
+            return [
+                'status'       => true,
+                'role'         => $rows[0]['role'],
+                'username'     => $rows[0]['username'], // Gunakan username (ID unik) untuk created_by
+                'display_name' => $rows[0]['display_name'] ?: $rows[0]['username']
+            ];
+        }
     }
     return ['status' => false, 'role' => null, 'username' => null];
 }
