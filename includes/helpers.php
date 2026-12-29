@@ -278,10 +278,11 @@ function allowed_mime_types(): array {
  */
 function file_categories(): array {
     return [
-        'tiket'       => 'Tiket Perjalanan',
-        'hotel'       => 'Kuitansi Hotel',
-        'transport'   => 'Bukti Transport',
-        'covid'       => 'Test Covid',
-        'bukti_lain'  => 'Bukti Lainnya',
+        'tiket'         => 'Tiket Perjalanan',
+        'boarding_pass' => 'Boarding Pass',
+        'hotel'         => 'Kuitansi Hotel',
+        'transport'     => 'Bukti Transport',
+        'covid'         => 'Test Covid',
+        'bukti_lain'    => 'Bukti Lainnya',
     ];
 }
